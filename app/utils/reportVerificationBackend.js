@@ -1,0 +1,35 @@
+import { supabase } from '../../supabaseClient'
+
+/**
+ * Fetches notifications for the logged-in admin.
+ */
+export const getAdminNotifications = async () => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) return []
+
+    const { data, error } = await supabase
+      .from('notifications')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+
+    if (error) throw error
+    return data || []
+  } catch (error) {
+    console.error('Error fetching admin notifications:', error)
+    return []
+  }
+}
+
+/**
+ * Marks an admin notification as read.
+ */
+export const markAdminNotificationAsRead = async (notificationId) => {
+  const { error } = await supabase
+    .from('notifications')
+    .update({ is_read: true })
+    .eq('id', notificationId)
+
+  if (error) throw error
+}

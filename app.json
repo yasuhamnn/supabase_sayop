@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "scheme": "mangrow",
+    "name": "Mangrow",
+    "slug": "Mangrow",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/app_logos.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/app_logos.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#CFEFC7"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app_logos.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "package": "com.yamasu.Mangrow"
+    },
+    "web": {
+      "favicon": "./assets/app_logos.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Mangrow to access your location."
+        }
+      ],
+      "expo-notifications"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e86c2360-636c-4d59-a788-cd1a60359f3d"
+      }
+    }
+  }
+}
